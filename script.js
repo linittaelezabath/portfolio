@@ -41,6 +41,26 @@ document.querySelectorAll('.project-card').forEach((card, i) => {
 document.querySelectorAll('.exp-item').forEach((item, i) => {
   item.style.transitionDelay = `${i * 100}ms`;
 });
+//dark mode toggle button
+const toggle = document.getElementById("theme-toggle");
+
+// Load saved theme
+if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark-mode");
+    toggle.checked = true;
+}
+
+toggle.addEventListener("change", () => {
+
+    if(toggle.checked){
+        document.body.classList.add("dark-mode");
+        localStorage.setItem("theme","dark");
+    }else{
+        document.body.classList.remove("dark-mode");
+        localStorage.setItem("theme","light");
+    }
+
+});
 
 // Contact form
 const form = document.getElementById('contactForm');
