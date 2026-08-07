@@ -256,6 +256,136 @@ body.dark-mode .mobile-link:hover{
 /*dark toggle button*/
 /* Dark Mode Toggle */
 
+
+/* ============================================================
+     ADD THIS CSS
+     Paste inside your existing stylesheet, anywhere after the
+     :root and .dark-mode definitions.
+     ============================================================ */
+
+/* ---- Theme variables ---- */
+:root {
+    --cat-color: #222;
+}
+
+body.dark-mode {
+    --cat-color: #f5f5f5;
+}
+
+/* ---- Cat container ---- */
+#running-cat {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;              /* high z-index to stay above everything */
+    pointer-events: none;        /* never interfere with clicks */
+    width: 44px;
+    height: 44px;
+    color: var(--cat-color);
+    will-change: transform;
+    transform: translate3d(30px, 30px, 0);
+}
+
+/* ---- SVG sizing inside container ---- */
+#running-cat svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ============================================================
+   RUNNING ANIMATIONS
+   ============================================================ */
+
+/* ----- Body bobbing ----- */
+#running-cat .cat-body {
+    animation: cat-bob 0.35s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+@keyframes cat-bob {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(-3px); }
+}
+
+/* ----- Tail sway ----- */
+#running-cat .cat-tail {
+    animation: tail-sway 0.4s ease-in-out infinite alternate;
+    transform-origin: 23px 36px;
+}
+
+@keyframes tail-sway {
+    0%   { transform: rotate(-8deg); }
+    100% { transform: rotate(12deg); }
+}
+
+/* ----- Leg animations (running cycle) ----- */
+/* Front left leg */
+#running-cat .leg-fl {
+    animation: leg-run-front 0.3s ease-in-out infinite alternate;
+    transform-origin: 64px 50px;
+}
+
+@keyframes leg-run-front {
+    0%   { transform: rotate(-20deg); }
+    100% { transform: rotate(25deg); }
+}
+
+/* Front right leg — opposite timing */
+#running-cat .leg-fr {
+    animation: leg-run-front-opp 0.3s ease-in-out infinite alternate;
+    transform-origin: 74px 50px;
+}
+
+@keyframes leg-run-front-opp {
+    0%   { transform: rotate(25deg); }
+    100% { transform: rotate(-20deg); }
+}
+
+/* Back left leg — same as front right (opposite to front left) */
+#running-cat .leg-bl {
+    animation: leg-run-back 0.3s ease-in-out infinite alternate;
+    transform-origin: 34px 50px;
+}
+
+@keyframes leg-run-back {
+    0%   { transform: rotate(20deg); }
+    100% { transform: rotate(-25deg); }
+}
+
+/* Back right leg — same as front left (opposite to back left) */
+#running-cat .leg-br {
+    animation: leg-run-back-opp 0.3s ease-in-out infinite alternate;
+    transform-origin: 44px 50px;
+}
+
+@keyframes leg-run-back-opp {
+    0%   { transform: rotate(-25deg); }
+    100% { transform: rotate(20deg); }
+}
+
+/* ---- Pause all animations when the 'paused' class is added ---- */
+#running-cat.paused .cat-body,
+#running-cat.paused .cat-tail,
+#running-cat.paused .leg-fl,
+#running-cat.paused .leg-fr,
+#running-cat.paused .leg-bl,
+#running-cat.paused .leg-br {
+    animation-play-state: paused;
+}
+
+/* ============================================================
+   RESPONSIVE FINE-TUNE
+   ============================================================ */
+@media (max-width: 480px) {
+    #running-cat {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
 .theme-switch{
     position: relative;
     width: 70px;

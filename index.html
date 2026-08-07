@@ -306,7 +306,88 @@
       <span>Bangalore, India</span>
     </div>
   </footer>
+<!-- ============================================================
+     ADD THIS HTML
+     Paste inside your <body> element, preferably near the end,
+     just before the closing </body> tag.
+     ============================================================ -->
 
+<!-- Cat Container -->
+<div id="running-cat" aria-hidden="true">
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 120 80"
+    width="44"
+    height="44"
+    preserveAspectRatio="xMidYMid meet"
+    fill="currentColor"
+    stroke="currentColor"
+    >
+    <!-- === BODY === -->
+    <ellipse cx="48" cy="42" rx="26" ry="15" fill="currentColor" stroke="none"/>
+
+    <!-- === HEAD === -->
+    <circle cx="76" cy="30" r="12" fill="currentColor" stroke="none"/>
+
+    <!-- === EARS === -->
+    <polygon points="68,20 72,9 78,20" fill="currentColor" stroke="none"/>
+    <polygon points="78,20 82,9 87,20" fill="currentColor" stroke="none"/>
+
+    <!-- === TAIL === -->
+    <path
+    class="cat-tail"
+    d="M23,36 C10,28 4,14 14,6"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    />
+
+    <!-- === LEGS === -->
+    <g class="cat-legs" fill="currentColor" stroke="none">
+    <!-- Front left leg -->
+    <rect
+    class="leg leg-fl"
+    x="62"
+    y="50"
+    width="4"
+    height="16"
+    rx="2"
+    transform-origin="64 50"
+    />
+    <!-- Front right leg -->
+    <rect
+    class="leg leg-fr"
+    x="72"
+    y="50"
+    width="4"
+    height="16"
+    rx="2"
+    transform-origin="74 50"
+    />
+    <!-- Back left leg -->
+    <rect
+    class="leg leg-bl"
+    x="32"
+    y="50"
+    width="4"
+    height="16"
+    rx="2"
+    transform-origin="34 50"
+    />
+    <!-- Back right leg -->
+    <rect
+    class="leg leg-br"
+    x="42"
+    y="50"
+    width="4"
+    height="16"
+    rx="2"
+    transform-origin="44 50"
+    />
+</g>
+</svg>
+</div>
   <script src="script.js"></script>
 </body>
 </html>
